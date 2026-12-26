@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-series-1: #2a78d6;
+  --color-series-2: #eb6834;
+  --color-series-3: #1baf7a;
+  --color-series-4: #eda100;
+  --color-series-5: #e87ba4;
+  --color-series-6: #008300;
+  --color-series-7: #6250d6;
+  --color-series-8: #e34948;
+
+  /* Faixas de renda em ordem (um matiz, do claro ao escuro) e a cor do texto sobre cada uma. */
+  --color-band-1: #cfe0f5;
+  --color-band-2: #8fb7e8;
+  --color-band-3: #3f7fd0;
+  --color-band-4: #1a4a8c;
+  --color-band-1-ink: #1c1b19;
+  --color-band-2-ink: #1c1b19;
+  --color-band-3-ink: #ffffff;
+  --color-band-4-ink: #ffffff;
+}
+
+/*
+ * Modo escuro: em vez de espalhar `dark:` por cada componente, redefinimos os tokens
+ * que a interface usa. A escala `stone` vira uma escala escura (50 = fundo da página,
+ * 900 = texto principal) e `white` vira a superfície dos cards. Assim, botões
+ * `bg-stone-900 text-white` ficam claros com texto escuro, sem mudar nenhum componente.
+ */
+:root.dark {
+  color-scheme: dark;
+
+  --color-white: oklch(21% 0.004 60);
+  --color-stone-50: oklch(16.5% 0.004 60);
+  --color-stone-100: oklch(25% 0.005 60);
+  --color-stone-200: oklch(30% 0.006 60);
+  --color-stone-300: oklch(38% 0.008 60);
+  --color-stone-400: oklch(56% 0.01 60);
+  --color-stone-500: oklch(70% 0.01 60);
+  --color-stone-600: oklch(77% 0.008 60);
+  --color-stone-700: oklch(85% 0.006 60);
+  --color-stone-800: oklch(90% 0.004 60);
+  --color-stone-900: oklch(94% 0.003 60);
+  --color-stone-950: oklch(97% 0.002 60);
+
+  --color-emerald-50: oklch(28% 0.05 166);
+  --color-emerald-700: oklch(78% 0.14 163);
+  --color-emerald-900: oklch(88% 0.08 166);
+  --color-amber-50: oklch(29% 0.05 70);
+  --color-amber-800: oklch(84% 0.12 75);
+  --color-amber-900: oklch(90% 0.08 85);
+  --color-red-50: oklch(28% 0.06 25);
+  --color-red-700: oklch(74% 0.15 25);
+  --color-red-800: oklch(82% 0.11 25);
+
+  /* Paleta categórica: mesmos matizes, passos ajustados para fundo escuro. */
+  --color-series-1: #3987e5;
+  --color-series-2: #d95926;
+  --color-series-3: #199e70;
+  --color-series-4: #c98500;
+  --color-series-5: #d55181;
+  --color-series-6: #0ca30c;
+  --color-series-7: #9085e9;
+  --color-series-8: #e66767;
+
+  --color-band-1: #2a4466;
+  --color-band-2: #3a6aa8;
+  --color-band-3: #5b97e0;
+  --color-band-4: #a9cdf7;
+  --color-band-1-ink: #f0efec;
+  --color-band-2-ink: #ffffff;
+  --color-band-3-ink: #0e1a2b;
+  --color-band-4-ink: #0e1a2b;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+}
